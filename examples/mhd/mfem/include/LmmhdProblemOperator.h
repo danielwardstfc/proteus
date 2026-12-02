@@ -16,27 +16,25 @@
 #include <fstream>
 #include <memory>
 
-// From liblmmhd (contrib/lmmhd/include).  These are .hpp, MOOSE's are .h,
-// so the flat include path can't pick up a MOOSE header by mistake.
+// From library (contrib/lmmhd/include).
 #include "parameters.hpp"
 #include "tools.hpp"
 #include "Discretisation.hpp"
 #include "LmmhdTimeStepper.hpp"
+#include "IntegratorDefinitions.hpp"
 
 /*
   Thin MOOSE wrapper around lmmhd::LmmhdTimeStepper.
 
   Init()  : build the FE spaces on MOOSE's mesh, the boundary conditions and
             the time stepper.
-  Solve() : called by MFEMTransient once per MOOSE time step -> one
-            SolveTimeStep().
+  Solve() : called by MFEMTransient once per MOOSE time step.
 
  */
 class LmmhdProblemOperator : public Moose::MFEM::TimeDependentProblemOperator
 {
 public:
-  LmmhdProblemOperator(MFEMProblem & mfem_problem,
-                       const lmmhd::Parameters & params);
+  LmmhdProblemOperator(MFEMProblem & mfem_problem, const lmmhd::Parameters & params);
 
   void Init(mfem::BlockVector &) override;
 
@@ -49,6 +47,7 @@ private:
   std::unique_ptr<Logger> _logger;
   std::unique_ptr<Discretisation> _disc;
   std::unique_ptr<LmmhdTimeStepper> _stepper;
+
 };
 
 #endif

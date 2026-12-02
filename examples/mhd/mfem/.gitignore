@@ -4,3 +4,4 @@ run_tests
 simulation.log
 OutputData
 *.mesh
+*.tar.gz

@@ -17,13 +17,13 @@ mfem::real_t cluster_symmetric(mfem::real_t xi, mfem::real_t factor)
 int main(int argc, char *argv[])
 {
    // Mesh parameters
-   int nx = 40;
-   int ny = 30;
-   int nz = 30;
+   int nx = 16;
+   int ny = 8;
+   int nz = 8;
 
-   real_t Lx = 4.0;
-   real_t Ly = 1.0;
-   real_t Lz = 1.0;
+   real_t Lx = 6.0;
+   real_t Ly = 2.0;
+   real_t Lz = 2.0;
 
    real_t clusterX = 1.0;
    real_t clusterY = 1.8;

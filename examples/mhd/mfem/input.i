@@ -1,5 +1,5 @@
 [Mesh]
-  type = MFEMFileMesh            # file-based MFEM mesh; name may differ in your MOOSE branch
+  type = MFEMFileMesh            # file-based MFEM mesh
   file = box_clustered.mesh
 []
 
@@ -11,9 +11,9 @@
   [lmmhd]
     type = LmmhdProblemComposer
     dt = 0.01
-    Re = 1
-    kappa = 1
-    B = '1 0 0'
+    Re = 10.0
+    kappa = 2.5
+    B = '0 0 1'
   []
 []
 
@@ -57,10 +57,29 @@
   []
 []
 
+[Kernels]
+  [mj]
+    type = MFEMVectorFEMassKernel
+    variable = current_density
+    coefficient = 1.0
+  []
+  [g]
+    type = MFEMVectorFEDivergenceKernel
+    variable = electric_potential
+    trial_variable = current_density
+    coefficient = -1.0
+  []
+  [smallPressure]
+    type = MFEMMassKernel
+    variable = pressure
+    coefficient = 1.0e-12
+  []
+[]
+
 [Executioner]
   type = MFEMTransient
   dt = 0.01                  # must equal the composers dt
-  end_time = 0.2
+  end_time = 20
   device = cpu
 []
 
@@ -68,5 +87,7 @@
   [ParaView]
     type = MFEMParaViewDataCollection
     file_base = OutputData/lmmhd
+    time_step_interval = 5
+    execute_on = 'INITIAL TIMESTEP_END FINAL'
   []
 []

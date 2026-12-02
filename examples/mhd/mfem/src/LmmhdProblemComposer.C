@@ -10,6 +10,7 @@
 #ifdef MOOSE_MFEM_ENABLED
 
 #include "LmmhdProblemComposer.h"
+#include "LmmhdEquationSystem.h"
 
 registerMooseObject("LmmhdMooseApp", LmmhdProblemComposer);
 
@@ -33,14 +34,14 @@ LmmhdProblemComposer::validParams()
   params.addParam<VariableName>("electric_potential", "velocelectric_potentiality", "MOOSE variable that receives phi.");
   params.addParam<VariableName>("velocity", "velocity", "MOOSE variable that receives u.");
   params.addParam<VariableName>("pressure", "pressure", "MOOSE variable that receives p.");
+
   return params;
 }
 
 LmmhdProblemComposer::LmmhdProblemComposer(const InputParameters & parameters)
   : MFEMProblemComposer(parameters)
 {
-  // Map MOOSE input parameters onto the library's Parameters struct.
-  // Adjust member names to match your parameters.hpp.
+  // Map MOOSE input parameters onto the MFEM code's Parameters struct.
   _lmmhd_params.time.dt = getParam<Real>("dt");
   _lmmhd_params.time.theta = getParam<Real>("theta");
   _lmmhd_params.physics.Re = getParam<Real>("Re");
@@ -58,8 +59,10 @@ LmmhdProblemComposer::LmmhdProblemComposer(const InputParameters & parameters)
 std::shared_ptr<Moose::MFEM::ProblemOperatorBase>
 LmmhdProblemComposer::createProblemOperator(MFEMProblem & mfem_problem)
 {
-  return std::make_shared<LmmhdProblemOperator>(
-      mfem_problem, _lmmhd_params);
+  // Create equation system.
+  mfem_problem.getProblemData().eqn_system = std::make_shared<LmmhdEquationSystem>();
+
+  return std::make_shared<LmmhdProblemOperator>(mfem_problem, _lmmhd_params);
 }
 
 #endif

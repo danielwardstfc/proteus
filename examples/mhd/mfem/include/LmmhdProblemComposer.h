@@ -14,10 +14,8 @@
 #include "MFEMProblemComposer.h"
 #include "LmmhdProblemOperator.h"
 
-/**
- * Reads the LMMHD parameters from the input file and creates the
- * LmmhdProblemOperator that MFEMTransient will drive.
- */
+// Reads the LMMHD parameters from the input file and creates the 
+// LmmhdProblemOperator.
 class LmmhdProblemComposer : public MFEMProblemComposer
 {
 public:
